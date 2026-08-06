@@ -150,7 +150,7 @@ $$f_{a,b,r}(x) = ((x \cdot a) \boxplus b) \lll r$$
 
 **Theorem (Diffusion lower bound).** For any SNSX composition $f_{a,b,r}$,
 
-$$D_f = \min_{x,i} \operatorname{popcount}(f(x) \oplus f(x \oplus 2^i)) \geq 3$$
+$$D_f = \min_{x,i} \mathrm{popcount}(f(x) \oplus f(x \oplus 2^i)) \geq 3$$
 
 with average measured diffusion ≈ 3.8 bits per single-bit input flip.
 
@@ -200,7 +200,7 @@ $$x_i = ((y_i \ggg (i \bmod 8)) \boxminus k_i) \cdot (l_i \boxplus 1)^{-1}$$
 
 From a single master key $K$ and IV $V$, SNSX derives an independent key for each layer $d$:
 
-$$K_d^{(0)} = \operatorname{SNSX-HASH}(K \| V \| d)$$
+$$K_d^{(0)} = \text{SNSX-HASH}(K \| V \| d)$$
 
 then 8 rounds of non-linear expansion, recursive entropy amplification (depth 4), and a dimension-specific affine transform:
 
