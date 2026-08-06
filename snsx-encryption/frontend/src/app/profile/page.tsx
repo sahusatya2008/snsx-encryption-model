@@ -8,8 +8,12 @@ import {
   Eye, EyeOff, Smartphone, QrCode, Copy, ChevronLeft, ArrowLeft,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import dynamic from 'next/dynamic';
 import { updateProfile, changePassword, setup2FA, verify2FA, disable2FA, get2FAStatus } from '@/lib/api';
-import { ThreeBackground } from '@/components/ui/ThreeBackground';
+
+const ThreeBackground = dynamic(() => import('@/components/ui/ThreeBackground').then((m) => m.ThreeBackground), {
+  ssr: false,
+});
 import { SNSXLogo } from '@/components/landing/SNSXLogo';
 
 export default function ProfilePage() {

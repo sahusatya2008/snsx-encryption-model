@@ -20,13 +20,13 @@
     "helmet": "^7.1.0",
     "http-proxy": "^1.18.1",
     "jsonwebtoken": "^9.0.3",
-    "multer": "^1.4.5-lts.1",
+    "multer": "^2.2.0",
     "pdfkit": "^0.19.1",
     "pngjs": "^7.0.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.3",
     "speakeasy": "^2.0.0",
-    "uuid": "^9.0.0",
+    "uuid": "^14.0.1",
     "ws": "^8.14.2"
   },
   "devDependencies": {
@@ -42,9 +42,12 @@
     "@types/qrcode": "^1.5.6",
     "@types/sharp": "^0.31.1",
     "@types/speakeasy": "^2.0.10",
-    "@types/uuid": "^9.0.7",
     "@types/ws": "^8.5.10",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.3.2"
+  },
+  "overrides": {
+    "body-parser": "^1.20.6",
+    "brace-expansion": "^1.1.18"
   }
 }

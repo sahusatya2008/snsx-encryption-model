@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "dev:full": "concurrently -n fe,be -c cyan,yellow \"next dev\" \"cd ../backend && npm run dev\"",
-    "build": "next build",
-    "build:standalone": "next build && cp -r .next/static .next/standalone/.next/static",
+    "dev": "next dev --webpack",
+    "dev:full": "concurrently -n fe,be -c cyan,yellow \"next dev --webpack\" \"cd ../backend && npm run dev\"",
+    "build": "next build --webpack",
+    "build:standalone": "next build --webpack && cp -r .next/static .next/standalone/.next/static",
     "start": "next start",
-    "lint": "next lint",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -19,8 +18,8 @@
     "autoprefixer": "^10.4.16",
     "concurrently": "^8.2.2",
     "eslint": "^8.55.0",
-    "eslint-config-next": "^14.0.4",
-    "postcss": "^8.4.32",
+    "eslint-config-next": "^15.3.9",
+    "postcss": "^8.5.23",
     "tailwindcss": "^3.3.6",
     "typescript": "^5.3.2"
   },
@@ -32,7 +31,7 @@
     "framer-motion": "^10.16.16",
     "gsap": "^3.15.0",
     "lucide-react": "^0.294.0",
-    "next": "^14.0.4",
+    "next": "^16.3.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.2.3",

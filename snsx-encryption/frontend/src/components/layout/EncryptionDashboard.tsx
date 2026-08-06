@@ -3,8 +3,12 @@
 import { useState, useEffect, useRef, useId } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ThreeBackground } from '@/components/ui/ThreeBackground';
+import dynamic from 'next/dynamic';
 import { SNSXLogo } from '@/components/landing/SNSXLogo';
+
+const ThreeBackground = dynamic(() => import('@/components/ui/ThreeBackground').then((m) => m.ThreeBackground), {
+  ssr: false,
+});
 import { EncryptionPanel } from '@/components/encryption/EncryptionPanel';
 import { HashTool } from '@/components/encryption/HashTool';
 import { EntropyVisualizer } from '@/components/visualization/EntropyVisualizer';

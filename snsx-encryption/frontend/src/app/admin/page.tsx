@@ -7,8 +7,12 @@ import {
   Users, Activity, User, LogOut, LayoutDashboard,
   Settings, ArrowLeft, Menu, X, Loader2, Wifi, ChevronRight,
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useAuth } from '@/context/AuthContext';
-import { ThreeBackground } from '@/components/ui/ThreeBackground';
+
+const ThreeBackground = dynamic(() => import('@/components/ui/ThreeBackground').then((m) => m.ThreeBackground), {
+  ssr: false,
+});
 import { SNSXLogo } from '@/components/landing/SNSXLogo';
 import { AdminDashboard } from '@/components/admin/AdminDashboard';
 import { AdminUsers } from '@/components/admin/AdminUsers';

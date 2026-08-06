@@ -5,8 +5,12 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, User, Mail, AlertCircle, Loader2, Eye, EyeOff, ArrowLeft, Check, ArrowRight } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { registerUser } from '@/lib/api';
-import { ThreeBackground } from '@/components/ui/ThreeBackground';
+
+const ThreeBackground = dynamic(() => import('@/components/ui/ThreeBackground').then((m) => m.ThreeBackground), {
+  ssr: false,
+});
 import { SNSXLogo } from '@/components/landing/SNSXLogo';
 
 export default function RegisterPage() {
