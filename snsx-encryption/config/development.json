@@ -1,0 +1,35 @@
+{
+  "engine": {
+    "version": "1.0.0",
+    "layerCount": 10,
+    "fragmentSize": 4096,
+    "permutationRounds": 32,
+    "entropyAmplification": 12,
+    "timeDependent": true,
+    "memoryBound": false,
+    "hardwareBind": false
+  },
+  "security": {
+    "sessionTimeout": 3600,
+    "maxFileSize": 1073741824,
+    "rateLimit": {
+      "window": 900,
+      "max": 100
+    },
+    "memoryWiping": true,
+    "ephemeralSessions": true,
+    "auditLogLevel": "debug"
+  },
+  "database": {
+    "provider": "sqlite",
+    "path": "./data/snsx_dev.db"
+  },
+  "features": {
+    "entropyVisualization": true,
+    "threeJsEffects": true,
+    "offlineMode": true,
+    "distributedStorage": false,
+    "hardwareBinding": false,
+    "biometricUnlock": false
+  }
+}

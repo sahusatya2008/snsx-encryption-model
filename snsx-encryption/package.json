@@ -1,0 +1,25 @@
+{
+  "name": "snsx-encryption",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SNSX Encryption - Next-Generation Sovereign Cryptographic Infrastructure",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "build:engine": "cd engine && cargo build --release --target wasm32-unknown-unknown",
+    "build:wasm": "cd wasm && wasm-pack build --target web",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build": "npm run build:engine && npm run build:wasm && npm run build:frontend && npm run build:backend",
+    "test:engine": "cd engine && cargo test",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

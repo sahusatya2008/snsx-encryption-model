@@ -1,0 +1,37 @@
+{
+  "engine": {
+    "version": "1.0.0",
+    "layerCount": 10,
+    "fragmentSize": 8192,
+    "permutationRounds": 64,
+    "entropyAmplification": 16,
+    "timeDependent": true,
+    "memoryBound": true,
+    "hardwareBind": true
+  },
+  "security": {
+    "sessionTimeout": 1800,
+    "maxFileSize": 536870912,
+    "rateLimit": {
+      "window": 900,
+      "max": 50
+    },
+    "memoryWiping": true,
+    "ephemeralSessions": true,
+    "auditLogLevel": "info"
+  },
+  "database": {
+    "provider": "postgresql",
+    "host": "snsx-postgres",
+    "port": 5432,
+    "database": "snsx_vault"
+  },
+  "features": {
+    "entropyVisualization": true,
+    "threeJsEffects": true,
+    "offlineMode": true,
+    "distributedStorage": true,
+    "hardwareBinding": true,
+    "biometricUnlock": true
+  }
+}

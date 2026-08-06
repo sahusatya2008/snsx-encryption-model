@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+  --accent: #4f6cf7;
+  --accent2: #7c5cfc;
+  --bg: #03050a;
+  --surface: #0a0c14;
+  --surface2: #0e101a;
+  --border: rgba(255,255,255,0.04);
+  --border-hover: rgba(255,255,255,0.08);
+  --glass-bg: rgba(10,12,20,0.6);
+  --glass-border: rgba(255,255,255,0.04);
+  --text-primary: #e4e4e7;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(79, 108, 247, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.1); }
+
+/* ── Orb background animation ── */
+@keyframes orbDrift {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 2% -1%; }
+  50% { translate: -1% 1%; }
+  75% { translate: 1% 2%; }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  animation: orbDrift 20s ease-in-out infinite;
+}
+
+.orb-fast {
+  animation-duration: 12s;
+}
+
+/* ── Section entry animations ── */
+@keyframes enterUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes enterScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.enter-up {
+  animation: enterUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.enter-scale {
+  animation: enterScale 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-clip {
+  overflow: hidden;
+}
+
+/* ── Shimmer text ── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gradient-shimmer {
+  background: linear-gradient(90deg,
+    #6366f1 0%,
+    #818cf8 20%,
+    #a78bfa 40%,
+    #818cf8 60%,
+    #6366f1 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* ── Dot pulse (for eyelines) ── */
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.dot-pulse {
+  animation: dotPulse 2.5s ease-in-out infinite;
+}
+
+/* ── Premium gradient text variants ── */
+.text-gradient-indigo {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(120deg, #6366f1 0%, #818cf8 25%, #a78bfa 50%, #818cf8 75%, #6366f1 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.text-gradient-fire {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-cyber {
+  background: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-pearl {
+  background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Glow text utility ── */
+.text-glow-indigo {
+  text-shadow: 0 0 40px rgba(99,102,241,0.15), 0 0 80px rgba(99,102,241,0.05);
+}
+
+.text-glow-white {
+  text-shadow: 0 0 40px rgba(255,255,255,0.06);
+}
+
+/* ── Subtle border glow ── */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(79,108,247,0.08); }
+  50% { border-color: rgba(79,108,247,0.2); }
+}
+
+.border-glow {
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+/* ── Arrow marks ── */
+.arrow-diagonal {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.arrow-forward {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.group:hover .arrow-diagonal {
+  transform: translate(2px, -2px);
+}
+
+.group:hover .arrow-forward {
+  transform: translateX(3px);
+}
+
+/* ── Glass card ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+  background: rgba(10,12,20,0.7);
+}
+
+/* ── Surface card (solid variant) ── */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-hover);
+  background: var(--surface2);
+}
+
+/* ── Input ── */
+.snsx-input {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #e4e4e7;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.snsx-input::placeholder {
+  color: rgba(255,255,255,0.15);
+}
+
+.snsx-input:focus {
+  border-color: rgba(79,108,247,0.3);
+  box-shadow: 0 0 0 3px rgba(79,108,247,0.08), inset 0 1px 2px rgba(255,255,255,0.02);
+}
+
+/* ── Buttons ── */
+.snsx-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  border-radius: 12px;
+  padding: 10px 20px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.snsx-button:active {
+  transform: scale(0.97);
+}
+
+.snsx-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.snsx-button-primary {
+  background: linear-gradient(135deg, #4f6cf7, #7c5cfc);
+  color: #fff;
+  box-shadow: 0 2px 16px rgba(79,108,247,0.2);
+}
+
+.snsx-button-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 24px rgba(79,108,247,0.3);
+  transform: translateY(-1px);
+}
+
+.snsx-button-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.snsx-button-ghost {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.snsx-button-ghost:hover:not(:disabled) {
+  background: rgba(255,255,255,0.04);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.snsx-button-danger {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.15);
+  color: #f87171;
+}
+
+.snsx-button-danger:hover:not(:disabled) {
+  background: rgba(239,68,68,0.15);
+  border-color: rgba(239,68,68,0.25);
+}
+
+/* ── Status badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+}
+
+.badge-green {
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.15);
+  color: #34d399;
+}
+
+.badge-indigo {
+  background: rgba(79,108,247,0.1);
+  border: 1px solid rgba(79,108,247,0.15);
+  color: #818cf8;
+}
+
+.badge-yellow {
+  background: rgba(234,179,8,0.1);
+  border: 1px solid rgba(234,179,8,0.15);
+  color: #fbbf24;
+}
+
+.badge-red {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.15);
+  color: #f87171;
+}
+
+/* ── Label text ── */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  border: none;
+  margin: 0;
+}
+
+/* ── Section title (for internal pages) ── */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}

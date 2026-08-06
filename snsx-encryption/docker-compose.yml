@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  snsx-postgres:
+    image: postgres:16-alpine
+    container_name: snsx-database
+    environment:
+      POSTGRES_USER: snsx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: snsx_vault
+    volumes:
+      - snsx-pgdata:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    networks:
+      - snsx-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U snsx"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  snsx-redis:
+    image: redis:7-alpine
+    container_name: snsx-cache
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:?set in .env}
+    volumes:
+      - snsx-redisdata:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - snsx-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  snsx-backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: snsx-backend
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://snsx:${POSTGRES_PASSWORD:?}@snsx-postgres:5432/snsx_vault
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@snsx-redis:6379
+      BACKEND_PORT: 8443
+    ports:
+      - "8443:8443"
+    depends_on:
+      snsx-postgres:
+        condition: service_healthy
+      snsx-redis:
+        condition: service_healthy
+    networks:
+      - snsx-network
+    restart: unless-stopped
+
+  snsx-frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: snsx-frontend
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: https://api.snsx.local
+    ports:
+      - "3000:3000"
+    depends_on:
+      - snsx-backend
+    networks:
+      - snsx-network
+    restart: unless-stopped
+
+  snsx-nginx:
+    image: nginx:1.25-alpine
+    container_name: snsx-gateway
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - snsx-frontend
+      - snsx-backend
+    networks:
+      - snsx-network
+    restart: unless-stopped
+
+networks:
+  snsx-network:
+    driver: bridge
+
+volumes:
+  snsx-pgdata:
+  snsx-redisdata:
