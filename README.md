@@ -140,7 +140,11 @@ All SNSX byte operations live in the ring of integers modulo 256, $\mathbb{Z}_{2
 - $\lll r$ left rotation, $\ggg r$ right rotation by $r$ bits
 - $\oplus$ bitwise XOR
 
-**Definition (Non-linear composition).** A function $f: \mathbb{Z}_{256} \to \mathbb{Z}_{256}$ is an *SNSX non-linear transformation* if it composes at least two operations:
+**Definition (Non-linear composition).** A function
+
+$$f: \mathbb{Z}_{256} \to \mathbb{Z}_{256}$$
+
+is an *SNSX non-linear transformation* if it composes at least two operations:
 
 $$f_{a,b,r}(x) = ((x \cdot a) \boxplus b) \lll r$$
 
@@ -156,11 +160,15 @@ with average measured diffusion ≈ 3.8 bits per single-bit input flip.
 
 ### Entropy Amplification
 
-**Definition (Expansion).** $\mathcal{E}_f: \mathbb{Z}_{256}^{n} \to \mathbb{Z}_{256}^{2n}$:
+**Definition (Expansion).**
+
+$$\mathcal{E}_f: \mathbb{Z}_{256}^{n} \to \mathbb{Z}_{256}^{2n}$$
 
 $$y_{2i} = x_i \cdot \alpha_f \boxplus x_{i+1} \lll f, \qquad y_{2i+1} = x_{i+1} \cdot \beta_f \boxminus x_i \ggg f$$
 
-**Definition (Compression).** $\mathcal{C}: \mathbb{Z}_{256}^{2n} \to \mathbb{Z}_{256}^{n}$:
+**Definition (Compression).**
+
+$$\mathcal{C}: \mathbb{Z}_{256}^{2n} \to \mathbb{Z}_{256}^{n}$$
 
 $$z_i = (y_{2i} \cdot 0x6D \boxplus y_{2i+1}) \lll 5$$
 
