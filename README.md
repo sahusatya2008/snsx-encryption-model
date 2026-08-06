@@ -270,7 +270,7 @@ State is initialized from key chunks mixed with golden-ratio constants; 256-byte
 | Hash | SNSX-HASH-256 (proprietary) | SHA-256 | SHA-256/512 |
 | Entropy amplification | Recursive | No | No |
 | Memory-state binding | Yes | No | No |
-| Quantum resistance | Strong | ~$2^{128}$ effective | ~$2^{128}$ effective |
+| Quantum resistance | Strong | $\sim 2^{128}$ effective | $\sim 2^{128}$ effective |
 
 ### Statistical properties
 
